@@ -1,61 +1,33 @@
-# Hackatton_task
+# ServiQo — Local Services, Sorted
 
-A responsive and user-friendly website developed as a **Hackathon Project**. The project was created as a group task with a focus on clean design, proper layout, and a simple user experience.
+A hackathon MVP to find, book and track local service providers (electricians, plumbers, cleaners, painters, gardeners, appliance repair) — no more WhatsApp back-and-forth.
+## live
+[https://khatriawantika09.github.io/Hackatton_task/ ]
 
-## 👥 Team Members
+## Team
 
-* **Awantika Khatri**
-* **Arshia Noonari**
+- **Arshia Noonari**
 
-## 🛠️ Technologies Used
+## Features
 
-* HTML5
-* CSS3
+- Browse & filter providers by category
+- Provider profiles with ratings, experience, location, pricing
+- One-form booking flow
+- Customer & provider dashboards
+- Review & rating system
+- Login / registration pages
 
-## ✨ Features
+## How It Works
 
-* Clean and simple user interface
-* Responsive website layout
-* Modern and attractive design
-* Easy navigation
-* Mobile-friendly design
+1. Browse & book a provider
+2. Provider accepts the request
+3. Job marked In Progress
+4. Job Completed → customer leaves a review
 
-## 🎯 Project Objective
+## Pages
 
-The objective of this project is to develop a functional and visually appealing website while applying fundamental concepts of **HTML and CSS**.
+`index.html`, `login.html`, `register.html`, `booking.html`, `provider-details.html`, `customer-dashboard.html`, `provider-dashboard.html`, `review.html`, `settings.json`
 
-## 👩‍💻 Team Contribution
+## Tech Stack
 
-### Awantika Khatri
-
-* Website development
-* HTML structure
-* CSS styling
-* Page design and layout
-
-### Arshia Noonari
-
-* Website development
-* CSS styling
-* Design improvements
-* Testing and project support
-
-## 📱 Responsive Design
-
-The website is designed to provide a good user experience across different screen sizes, including:
-
-* 💻 Desktop
-* 📱 Mobile
-* 📲 Tablet
-
-## 🔗 GitHub Repository
-
-[ ](https://github.com/khatriawantika09/Hackatton_taskiski
-
-## 🙌 Acknowledgement
-
-This project was completed as a group hackathon task. We worked together to design and develop the website using HTML and CSS.
-
----
-
-⭐ **Made with teamwork and creativity.**
+HTML5, CSS3 (static front-end prototype, no backend)
