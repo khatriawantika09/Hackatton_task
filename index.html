@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickServe — Find a trusted local service provider</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="container topbar-row">
+    <a href="index.html" class="brand">
+      <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>
+      <span>ServiQo<small>Local services, sorted</small></span>
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <nav class="nav-links">
+      <a href="index.html" class="is-current">Browse services</a>
+      <a href="customer-dashboard.html">My bookings</a>
+      <a href="provider-dashboard.html">For providers</a>
+      <a href="login.html">Log in</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost">Log in</a>
+      <a href="register.html" class="btn btn-primary">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Sign up
+      </a>
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </label>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">
+          <svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+          No more WhatsApp forwards
+        </span>
+        <h1>Book a local pro without the <em>back-and-forth</em>.</h1>
+        <p class="lead">Compare verified electricians, plumbers, cleaners and more — see their price and rating up front, book in one form, and track the job from request to completion.</p>
+        <div class="stat-row">
+          <div class="stat"><b>1,200+</b><span>Completed jobs</span></div>
+          <div class="stat"><b>6</b><span>Service categories</span></div>
+          <div class="stat"><b>4.8</b><span>Average provider rating</span></div>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=900&q=80&auto=format&fit=crop" alt="Electrician inspecting a home fuse box">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <form class="search-card" action="#" onsubmit="return false;">
+    <div class="search-field">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" placeholder="Try &quot;kitchen sink leak&quot; or &quot;deep cleaning&quot;" aria-label="Search services">
+    </div>
+    <button class="btn btn-amber" type="submit">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      Search
+    </button>
+  </form>
+</div>
+
+<!-- ============ SERVICE PROVIDERS ============ -->
+<section class="section container" id="services">
+
+  <!-- CSS-only filter state (radio inputs, no JS) -->
+  <input class="filter-inputs" type="radio" name="filter" id="f-all" checked>
+  <input class="filter-inputs" type="radio" name="filter" id="f-cleaning">
+  <input class="filter-inputs" type="radio" name="filter" id="f-electrical">
+  <input class="filter-inputs" type="radio" name="filter" id="f-plumbing">
+  <input class="filter-inputs" type="radio" name="filter" id="f-painting">
+  <input class="filter-inputs" type="radio" name="filter" id="f-gardening">
+  <input class="filter-inputs" type="radio" name="filter" id="f-appliance">
+
+  <div class="section-head">
+    <div>
+      <span class="tag-label">Browse providers</span>
+      <h2>31 providers across six categories</h2>
+    </div>
+    <p>Tap a category to filter — no page reload.</p>
+  </div>
+
+  <div class="filter-bar">
+    <label for="f-all" class="filter-chip">All services</label>
+    <label for="f-cleaning" class="filter-chip">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M15 3 5 13l-2 6 6-2L19 7"/><path d="m13 5 4 4"/></svg>
+      Cleaning
+    </label>
+    <label for="f-electrical" class="filter-chip">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+      Electrical
+    </label>
+    <label for="f-plumbing" class="filter-chip">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>
+      Plumbing
+    </label>
+    <label for="f-painting" class="filter-chip">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M19 3 13 9m0 0-7.5 7.5a2.1 2.1 0 0 0 3 3L16 12m-3-3 3 3"/><path d="M13 9 6.5 2.5"/></svg>
+      Painting
+    </label>
+    <label for="f-gardening" class="filter-chip">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 22c4-2 6-6 6-10a6 6 0 0 0-6-6 6 6 0 0 0-6 6c0 4 2 8 6 10Z"/><path d="M12 12v10"/></svg>
+      Gardening
+    </label>
+    <label for="f-appliance" class="filter-chip">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M9 14h.01M9 18h.01"/></svg>
+      Appliance repair
+    </label>
+  </div>
+
+  <div class="provider-grid">
+    <article class="card cat-cleaning">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1713110824336-f78c320dcf8e?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Ayesha Khan — Home & deep cleaning specialist" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M15 3 5 13l-2 6 6-2L19 7"/><path d="m13 5 4 4"/></svg>Cleaning</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Ayesha Khan</h3>
+        <p class="card-role">Home & deep cleaning specialist</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Gulshan-e-Iqbal, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>5 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.9 (86 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,800 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-cleaning">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1764687758156-94f9c44e70de?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Sara Ahmed — Apartment & office cleaning" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M15 3 5 13l-2 6 6-2L19 7"/><path d="m13 5 4 4"/></svg>Cleaning</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Sara Ahmed</h3>
+        <p class="card-role">Apartment & office cleaning</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Johar Town, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>3 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.6 (41 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,500 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-cleaning">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1646980241033-cd7abda2ee88?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Mehwish Ali — Move-in / move-out cleaning" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M15 3 5 13l-2 6 6-2L19 7"/><path d="m13 5 4 4"/></svg>Cleaning</span>
+        <span class="card-avail" style="color:var(--amber-dark)">Busy till 5 PM</span>
+      </div>
+      <div class="card-body">
+        <h3>Mehwish Ali</h3>
+        <p class="card-role">Move-in / move-out cleaning</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Malir Cantt, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>6 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.8 (97 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 2,000 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-cleaning">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1679775634754-f7ca432b85d2?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Iqra Siddiqui — Sofa & carpet cleaning" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M15 3 5 13l-2 6 6-2L19 7"/><path d="m13 5 4 4"/></svg>Cleaning</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Iqra Siddiqui</h3>
+        <p class="card-role">Sofa & carpet cleaning</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Nazimabad, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>2 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.5 (22 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,400 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-cleaning">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1740657254989-42fe9c3b8cce?q=80&w=1312&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Nadia Baig — Post-construction cleaning" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M15 3 5 13l-2 6 6-2L19 7"/><path d="m13 5 4 4"/></svg>Cleaning</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Nadia Baig</h3>
+        <p class="card-role">Post-construction cleaning</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Korangi, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>4 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.7 (58 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 2,200 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-cleaning">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1714058973555-a255930b9a39?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Fozia Rehman — Kitchen & bathroom deep clean" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M15 3 5 13l-2 6 6-2L19 7"/><path d="m13 5 4 4"/></svg>Cleaning</span>
+        <span class="card-avail" style="color:var(--brick)">Fully booked</span>
+      </div>
+      <div class="card-body">
+        <h3>Fozia Rehman</h3>
+        <p class="card-role">Kitchen & bathroom deep clean</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Gulistan-e-Jauhar, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>7 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.9 (133 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,900 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-electrical">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1661911309991-cc81afcce97d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Bilal Ahmed — Licensed electrician" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>Electrical</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Bilal Ahmed</h3>
+        <p class="card-role">Licensed electrician</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>North Nazimabad, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>8 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.7 (52 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,200 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-electrical">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Waqas Iqbal — Wiring & switchboard repair" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>Electrical</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Waqas Iqbal</h3>
+        <p class="card-role">Wiring & switchboard repair</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Federal B Area, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>5 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.5 (34 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,000 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-electrical">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1714874825449-553036aec238?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Junaid Malik — Home automation & panels" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>Electrical</span>
+        <span class="card-avail" style="color:var(--amber-dark)">Busy till 5 PM</span>
+      </div>
+      <div class="card-body">
+        <h3>Junaid Malik</h3>
+        <p class="card-role">Home automation & panels</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>DHA Phase 2, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>9 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.8 (74 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,800 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-electrical">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1758726035941-44a4adfea2df?q=80&w=722&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Shahzad Aslam — Fan & light fittings" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>Electrical</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Shahzad Aslam</h3>
+        <p class="card-role">Fan & light fittings</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Landhi, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>4 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.4 (19 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 900 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-electrical">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1622426385889-4fc93a72423a?q=80&w=746&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Imran Qureshi — Generator & UPS wiring" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>Electrical</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Imran Qureshi</h3>
+        <p class="card-role">Generator & UPS wiring</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Shah Faisal Colony, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>6 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.6 (45 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,500 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-plumbing">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1663045495725-89f23b57cfc5?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Kamran Sheikh — Pipe fitting & leak repair" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>Plumbing</span>
+        <span class="card-avail" style="color:var(--amber-dark)">Busy till 5 PM</span>
+      </div>
+      <div class="card-body">
+        <h3>Kamran Sheikh</h3>
+        <p class="card-role">Pipe fitting & leak repair</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Clifton, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>10 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          5.0 (114 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,500 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-plumbing">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1683141410787-c4dbd2220487?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Rashid Mehmood — Bathroom fitting specialist" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>Plumbing</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Rashid Mehmood</h3>
+        <p class="card-role">Bathroom fitting specialist</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Model Colony, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>6 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.6 (48 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,300 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-plumbing">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1618783129985-dd97dbe4ad99?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Asif Jamal — Water tank & motor repair" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>Plumbing</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Asif Jamal</h3>
+        <p class="card-role">Water tank & motor repair</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Orangi Town, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>5 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.5 (31 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,100 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-plumbing">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1526898943670-92bfa9f94c12?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Tariq Mahmood — Drainage & sewerage" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>Plumbing</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Tariq Mahmood</h3>
+        <p class="card-role">Drainage & sewerage</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Baldia Town, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>8 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.7 (63 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,400 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-plumbing">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1750594941294-91dcf3896ad5?q=80&w=2020&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Nasir Hussain — Kitchen sink & tap repair" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>Plumbing</span>
+        <span class="card-avail" style="color:var(--brick)">Fully booked</span>
+      </div>
+      <div class="card-body">
+        <h3>Nasir Hussain</h3>
+        <p class="card-role">Kitchen sink & tap repair</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Saddar, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>3 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.4 (20 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,000 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-painting">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1592863689950-e7e8ef4ea992?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Farhan Malik — Interior & exterior painting" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M19 3 13 9m0 0-7.5 7.5a2.1 2.1 0 0 0 3 3L16 12m-3-3 3 3"/></svg>Painting</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Farhan Malik</h3>
+        <p class="card-role">Interior & exterior painting</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>DHA Phase 5, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>6 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.6 (39 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 2,500 <span>/ room</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-painting">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1703356109926-ecfec0f9a744?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Adeel Shah — Textured & designer walls" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M19 3 13 9m0 0-7.5 7.5a2.1 2.1 0 0 0 3 3L16 12m-3-3 3 3"/></svg>Painting</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Adeel Shah</h3>
+        <p class="card-role">Textured & designer walls</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bahria Town, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>5 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.7 (44 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 3,200 <span>/ room</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-painting">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1726718639222-7117b768b9ed?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hassan Raza — Waterproofing & painting" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M19 3 13 9m0 0-7.5 7.5a2.1 2.1 0 0 0 3 3L16 12m-3-3 3 3"/></svg>Painting</span>
+        <span class="card-avail" style="color:var(--amber-dark)">Busy till 5 PM</span>
+      </div>
+      <div class="card-body">
+        <h3>Hassan Raza</h3>
+        <p class="card-role">Waterproofing & painting</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>PECHS, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>9 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.8 (81 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 2,800 <span>/ room</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-painting">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1590529989936-f6efdf774c23?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Faisal Nadeem — Wood polish & wall paint" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M19 3 13 9m0 0-7.5 7.5a2.1 2.1 0 0 0 3 3L16 12m-3-3 3 3"/></svg>Painting</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Faisal Nadeem</h3>
+        <p class="card-role">Wood polish & wall paint</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Gulshan-e-Iqbal, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>4 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.5 (27 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 2,200 <span>/ room</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-painting">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1616697412153-7ad8ac8aa5d9?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Salman Yousuf — Full-house painting crew" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M19 3 13 9m0 0-7.5 7.5a2.1 2.1 0 0 0 3 3L16 12m-3-3 3 3"/></svg>Painting</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Salman Yousuf</h3>
+        <p class="card-role">Full-house painting crew</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>North Karachi, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>7 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.6 (55 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 2,600 <span>/ room</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-gardening">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1661963981959-76c59c589ba4?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Sana Tariq — Landscaping & lawn care" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22c4-2 6-6 6-10a6 6 0 0 0-6-6 6 6 0 0 0-6 6c0 4 2 8 6 10Z"/></svg>Gardening</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Sana Tariq</h3>
+        <p class="card-role">Landscaping & lawn care</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bahadurabad, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>4 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.8 (61 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 2,000 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-gardening">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1611511449908-4835bf24a62c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Bushra Anwar — Indoor plants & terrace gardens" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22c4-2 6-6 6-10a6 6 0 0 0-6-6 6 6 0 0 0-6 6c0 4 2 8 6 10Z"/></svg>Gardening</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Bushra Anwar</h3>
+        <p class="card-role">Indoor plants & terrace gardens</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>DHA Phase 6, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>3 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.6 (29 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,700 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-gardening">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1599151893427-e09096e38d6d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Rabia Hameed — Hedge trimming & lawn mowing" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22c4-2 6-6 6-10a6 6 0 0 0-6-6 6 6 0 0 0-6 6c0 4 2 8 6 10Z"/></svg>Gardening</span>
+        <span class="card-avail" style="color:var(--brick)">Fully booked</span>
+      </div>
+      <div class="card-body">
+        <h3>Rabia Hameed</h3>
+        <p class="card-role">Hedge trimming & lawn mowing</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Gulshan-e-Iqbal, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>5 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.7 (46 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,900 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-gardening">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1624976792877-fb5aac8cda8e?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Saima Khalid — Kitchen garden setup" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22c4-2 6-6 6-10a6 6 0 0 0-6-6 6 6 0 0 0-6 6c0 4 2 8 6 10Z"/></svg>Gardening</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Saima Khalid</h3>
+        <p class="card-role">Kitchen garden setup</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Askari 4, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>6 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.9 (70 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 2,100 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-gardening">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1621272156568-7306716648df?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Amna Siddiqui — Seasonal garden maintenance" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22c4-2 6-6 6-10a6 6 0 0 0-6-6 6 6 0 0 0-6 6c0 4 2 8 6 10Z"/></svg>Gardening</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Amna Siddiqui</h3>
+        <p class="card-role">Seasonal garden maintenance</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Clifton, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>2 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.4 (15 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,600 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-appliance">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1661342406124-740ae7a0dd0e?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Usman Raza — Washing machine & fridge repair" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>Appliance repair</span>
+        <span class="card-avail" style="color:var(--brick)">Fully booked</span>
+      </div>
+      <div class="card-body">
+        <h3>Usman Raza</h3>
+        <p class="card-role">Washing machine & fridge repair</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>PECHS, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>7 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.5 (28 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,000 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-appliance">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1683134512538-7b390d0adc9e?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Zeeshan Aslam — AC service & gas refill" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>Appliance repair</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Zeeshan Aslam</h3>
+        <p class="card-role">AC service & gas refill</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Gulistan-e-Jauhar, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>8 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.7 (66 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,800 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-appliance">
+      <div class="card-photo">
+        <img src="https://plus.unsplash.com/premium_photo-1661585989618-ed4dad8ae5d5?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Danish Iqbal — Microwave & oven repair" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>Appliance repair</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Danish Iqbal</h3>
+        <p class="card-role">Microwave & oven repair</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>North Nazimabad, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>4 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.4 (21 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 900 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-appliance">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1620653713380-7a34b773fef8?q=80&w=945&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Owais Ahmed — Water dispenser & geyser repair" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>Appliance repair</span>
+        <span class="card-avail" style="color:var(--amber-dark)">Busy till 5 PM</span>
+      </div>
+      <div class="card-body">
+        <h3>Owais Ahmed</h3>
+        <p class="card-role">Water dispenser & geyser repair</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Malir, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>5 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.6 (37 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 950 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card cat-appliance">
+      <div class="card-photo">
+        <img src="https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Kashif Naeem — TV & home appliance repair" loading="lazy">
+        <span class="card-cat"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>Appliance repair</span>
+        <span class="card-avail">Available today</span>
+      </div>
+      <div class="card-body">
+        <h3>Kashif Naeem</h3>
+        <p class="card-role">TV & home appliance repair</p>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Korangi, Karachi</div>
+        <div class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>6 years experience</div>
+        <div class="rating-row">
+          <span class="stars"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg><svg class="icon icon-fill" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg></span>
+          4.5 (33 reviews)
+        </div>
+        <div class="ticket-tear"></div>
+        <div class="card-foot">
+          <div class="price">Rs 1,100 <span>/ visit</span></div>
+          <a href="provider-details.html" class="btn btn-outline btn-sm">View profile</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section" style="background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="tag-label">Workflow</span>
+        <h2>From request to review, four steps</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h4>Browse &amp; book</h4>
+        <p>Search a category, open a profile, and submit a booking with your date, time and address.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h4>Provider accepts</h4>
+        <p>The provider reviews your ticket on their dashboard and accepts or rejects it.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h4>Job in progress</h4>
+        <p>Once accepted, the provider marks the ticket In Progress when work begins.</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h4>Complete &amp; review</h4>
+        <p>The provider marks it Completed, then you leave a 1–5 star review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="color:#fff; margin-bottom:.8rem;">
+          <svg class="icon icon-lg" viewBox="0 0 24 24" style="color:var(--amber)"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>
+          QuickServe
+        </div>
+        <p style="color:#8195A5; font-size:.85rem; max-width:32ch;">A single place to find, book and track local service providers — built for a hackathon MVP.</p>
+      </div>
+      <div>
+        <h5>Customers</h5>
+        <a href="index.html">Browse services</a>
+        <a href="customer-dashboard.html">My bookings</a>
+        <a href="booking.html">New booking</a>
+      </div>
+      <div>
+        <h5>Providers</h5>
+        <a href="provider-dashboard.html">Provider dashboard</a>
+        <a href="register.html">Join as a provider</a>
+      </div>
+      <div>
+        <h5>Account</h5>
+        <a href="login.html">Log in</a>
+        <a href="register.html">Create account</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ServiQo || all rights reserved</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create account | QuickServe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-row">
+    <a href="index.html" class="brand">
+      <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>
+      <span>QuickServe<small>Local services, sorted</small></span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <nav class="nav-links">
+      <a href="index.html">Browse services</a>
+      <a href="customer-dashboard.html">My bookings</a>
+      <a href="provider-dashboard.html">For providers</a>
+      <a href="login.html">Log in</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost">Log in</a>
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </label>
+    </div>
+  </div>
+</header>
+
+<section class="section container">
+  <div class="auth-shell">
+    <div style="text-align:center; margin-bottom:1.6rem;">
+      <h1 style="font-size:1.6rem;">Create your account</h1>
+      <p>Join as a customer to book services, or as a provider to receive them.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="role-switch">
+        <input type="radio" name="role" id="reg-customer" checked>
+        <label for="reg-customer">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v1"/></svg>
+          Sign up as customer
+        </label>
+        <input type="radio" name="role" id="reg-provider">
+        <label for="reg-provider">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>
+          Sign up as provider
+        </label>
+      </div>
+
+      <form action="#" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fname">Full name <span class="req">*</span></label>
+            <input type="text" id="fname" placeholder="Ali Raza" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number <span class="req">*</span></label>
+            <input type="tel" id="phone" placeholder="03xx-xxxxxxx" required pattern="[0-9\-\+ ]{7,15}">
+          </div>
+          <div class="field full">
+            <label for="remail">Email address <span class="req">*</span></label>
+            <input type="email" id="remail" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="rpassword">Password <span class="req">*</span></label>
+            <input type="password" id="rpassword" placeholder="At least 6 characters" required minlength="6">
+          </div>
+          <div class="field">
+            <label for="rpassword2">Confirm password <span class="req">*</span></label>
+            <input type="password" id="rpassword2" placeholder="Re-enter password" required minlength="6">
+          </div>
+          <div class="field full">
+            <label for="city">City / area <span class="req">*</span></label>
+            <input type="text" id="city" placeholder="e.g. Gulshan-e-Iqbal, Karachi" required>
+          </div>
+          <div class="field full">
+            <label for="service">Primary service category <span class="hint">(providers only)</span></label>
+            <select id="service">
+              <option value="">Select a category</option>
+              <option>Cleaning</option>
+              <option>Electrical</option>
+              <option>Plumbing</option>
+              <option>Painting</option>
+              <option>Gardening</option>
+              <option>Appliance repair</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Create account
+        </button>
+      </form>
+    </div>
+
+    <p class="auth-foot">Already have an account? <a href="login.html">Log in</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 ServiQo || all rights reserved</span>
+
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New booking | QuickServe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-row">
+    <a href="index.html" class="brand">
+      <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>
+      <span>QuickServe<small>Local services, sorted</small></span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <nav class="nav-links">
+      <a href="index.html">Browse services</a>
+      <a href="customer-dashboard.html">My bookings</a>
+      <a href="provider-dashboard.html">For providers</a>
+      <a href="login.html">Log in</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="customer-dashboard.html" class="btn btn-ghost">My bookings</a>
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </label>
+    </div>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Browse services</a>
+      <svg class="icon" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      <a href="provider-details.html">Ayesha Khan</a>
+      <svg class="icon" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      <span>New booking</span>
+    </div>
+    <h1>Book Ayesha Khan</h1>
+    <p style="margin:0;">Fill in the job details below. Fields marked <span class="req">*</span> are required.</p>
+  </div>
+</div>
+
+<section class="section container">
+  <div class="detail-grid">
+    <div class="form-card">
+      <form action="#" onsubmit="return false;">
+        <div class="form-grid">
+
+          <div class="field full">
+            <label for="b-service">Service needed <span class="req">*</span></label>
+            <select id="b-service" required>
+              <option value="">Select a service</option>
+              <option>Home cleaning</option>
+              <option>Deep cleaning</option>
+              <option>Move-in / move-out cleaning</option>
+              <option>Post-construction cleaning</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="b-date">Preferred date <span class="req">*</span></label>
+            <input type="date" id="b-date" required>
+          </div>
+          <div class="field">
+            <label for="b-time">Preferred time <span class="req">*</span></label>
+            <input type="time" id="b-time" required>
+          </div>
+
+          <div class="field full">
+            <label for="b-location">Service location / address <span class="req">*</span></label>
+            <div class="input-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <input type="text" id="b-location" placeholder="House / flat no., street, area, city" required minlength="8">
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="b-desc">Description of the job <span class="req">*</span></label>
+            <textarea id="b-desc" placeholder="Tell the provider what needs doing — rooms, size of space, anything specific." required minlength="15"></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="b-image">Reference photo <span class="hint">(optional)</span></label>
+            <input type="file" id="b-image" accept="image/*">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          Submit booking request
+        </button>
+        <p style="font-size:.78rem; text-align:center; margin-top:.8rem;">Your provider usually responds within a few hours.</p>
+      </form>
+    </div>
+
+    <aside class="side-card">
+      <span class="tag-label">Ticket preview</span>
+      <div class="ticket-id" style="writing-mode:horizontal-tb; border:none; padding:0; font-size:1rem; margin:.4rem 0 1rem;">
+        <svg class="icon" viewBox="0 0 24 24" style="display:inline;vertical-align:-4px;color:var(--amber-dark)"><path d="M2 9a3 3 0 0 1 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 1 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v14"/></svg>
+        #QS-84213
+      </div>
+      <p style="font-size:.82rem;">Every booking gets a unique ticket ID like this one the moment it's submitted — you'll use it to track status on your dashboard.</p>
+      <div class="ticket-tear" style="margin:1rem 0;"></div>
+      <div class="meta-row" style="margin-bottom:.5rem;">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>
+        Ayesha Khan — Cleaning
+      </div>
+      <div class="meta-row">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Gulshan-e-Iqbal, Karachi
+      </div>
+      <div class="badge badge-pending" style="margin-top:1rem;">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+        Pending provider response
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 ServiQo || all rights reserved</span>
+
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

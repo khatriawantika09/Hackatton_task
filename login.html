@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in | QuickServe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-row">
+    <a href="index.html" class="brand">
+      <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>
+      <span>QuickServe<small>Local services, sorted</small></span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <nav class="nav-links">
+      <a href="index.html">Browse services</a>
+      <a href="customer-dashboard.html">My bookings</a>
+      <a href="provider-dashboard.html">For providers</a>
+      <a href="login.html" class="is-current">Log in</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="register.html" class="btn btn-primary">Sign up</a>
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </label>
+    </div>
+  </div>
+</header>
+
+<section class="section container">
+  <div class="auth-shell">
+    <div style="text-align:center; margin-bottom:1.6rem;">
+      <h1 style="font-size:1.6rem;">Welcome back</h1>
+      <p>Log in to track bookings or manage incoming requests.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="demo-box">
+        <b>Demo credentials</b>
+        Customer — demo.customer@quickserve.test / Demo1234<br>
+        Provider — demo.provider@quickserve.test / Demo1234
+      </div>
+
+      <!-- role switch: pure CSS radio tabs -->
+      <div class="role-switch">
+        <input type="radio" name="role" id="role-customer" checked>
+        <label for="role-customer">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v1"/></svg>
+          I'm a customer
+        </label>
+        <input type="radio" name="role" id="role-provider">
+        <label for="role-provider">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>
+          I'm a provider
+        </label>
+      </div>
+
+      <form action="#" onsubmit="return false;">
+        <div class="field">
+          <label for="email">Email address <span class="req">*</span></label>
+          <div class="input-icon">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="password">Password <span class="req">*</span></label>
+          <div class="input-icon">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="password" name="password" placeholder="••••••••" required minlength="6">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+          Log in
+        </button>
+      </form>
+
+      <div class="divider-text">or</div>
+      <a href="customer-dashboard.html" class="btn btn-ghost btn-block">Continue to customer dashboard (demo)</a>
+    </div>
+
+    <p class="auth-foot">Don't have an account? <a href="register.html">Create one</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 ServiQo || all rights reserved</span>
+
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

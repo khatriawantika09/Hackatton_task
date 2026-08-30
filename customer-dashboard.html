@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My bookings | QuickServe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-row">
+    <a href="index.html" class="brand">
+      <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>
+      <span>QuickServe<small>Local services, sorted</small></span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <nav class="nav-links">
+      <a href="index.html">Browse services</a>
+      <a href="customer-dashboard.html" class="is-current">My bookings</a>
+      <a href="provider-dashboard.html">For providers</a>
+      <a href="login.html">Log out</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="index.html" class="btn btn-primary">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        New booking
+      </a>
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </label>
+    </div>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="container">
+    <h1>My bookings</h1>
+    <p style="margin:0;">Track every request from submission to review.</p>
+  </div>
+</div>
+
+<section class="section container">
+  <div class="dash-shell">
+
+    <nav class="dash-nav">
+      <div class="who">
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80&auto=format&fit=crop" alt=""></div>
+        <div><b>Hina Fatima</b><span>Customer</span></div>
+      </div>
+      <a href="customer-dashboard.html" class="is-current">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>
+        My bookings
+      </a>
+      <a href="index.html">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        Browse providers
+      </a>
+      <a href="review.html">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg>
+        Leave a review
+      </a>
+      <a href="login.html">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Log out
+      </a>
+    </nav>
+
+    <div>
+      <div class="stat-cards">
+        <div class="stat-card"><b>1</b><span><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>Pending</span></div>
+        <div class="stat-card"><b>1</b><span><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Accepted</span></div>
+        <div class="stat-card"><b>1</b><span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>In progress</span></div>
+        <div class="stat-card"><b>2</b><span><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Completed</span></div>
+      </div>
+
+      <!-- Pending -->
+      <div class="ticket">
+        <div class="ticket-id">#QS-84213</div>
+        <div class="ticket-main">
+          <h4>Deep cleaning — Ayesha Khan</h4>
+          <div class="ticket-meta">
+            <span class="meta-row"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>3 Sep 2026, 11:00 AM</span>
+            <span class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Gulshan-e-Iqbal, Karachi</span>
+          </div>
+          <p class="ticket-desc">Full apartment deep clean before guests arrive — 2 bedrooms, kitchen, 2 baths.</p>
+        </div>
+        <div class="ticket-actions">
+          <span class="badge badge-pending"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>Pending</span>
+        </div>
+      </div>
+
+      <!-- Accepted -->
+      <div class="ticket">
+        <div class="ticket-id">#QS-84190</div>
+        <div class="ticket-main">
+          <h4>Wiring inspection — Bilal Ahmed</h4>
+          <div class="ticket-meta">
+            <span class="meta-row"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>1 Sep 2026, 4:00 PM</span>
+            <span class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>North Nazimabad, Karachi</span>
+          </div>
+          <p class="ticket-desc">Flickering lights in the living room, suspect a loose connection at the switchboard.</p>
+        </div>
+        <div class="ticket-actions">
+          <span class="badge badge-accepted"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Accepted</span>
+        </div>
+      </div>
+
+      <!-- In progress -->
+      <div class="ticket">
+        <div class="ticket-id">#QS-84055</div>
+        <div class="ticket-main">
+          <h4>Leak repair — Kamran Sheikh</h4>
+          <div class="ticket-meta">
+            <span class="meta-row"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>30 Aug 2026, 10:00 AM</span>
+            <span class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Clifton, Karachi</span>
+          </div>
+          <p class="ticket-desc">Under-sink pipe leaking after every wash cycle.</p>
+        </div>
+        <div class="ticket-actions">
+          <span class="badge badge-progress"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>In progress</span>
+        </div>
+      </div>
+
+      <!-- Completed, awaiting review -->
+      <div class="ticket">
+        <div class="ticket-id">#QS-83920</div>
+        <div class="ticket-main">
+          <h4>Room painting — Farhan Malik</h4>
+          <div class="ticket-meta">
+            <span class="meta-row"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>22 Aug 2026, 9:00 AM</span>
+            <span class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>DHA Phase 5, Karachi</span>
+          </div>
+          <p class="ticket-desc">Repaint of the guest bedroom, off-white to soft grey.</p>
+        </div>
+        <div class="ticket-actions">
+          <span class="badge badge-completed"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Completed</span>
+          <a href="review.html" class="btn btn-amber btn-sm">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg>
+            Leave review
+          </a>
+        </div>
+      </div>
+
+      <!-- Completed + reviewed -->
+      <div class="ticket">
+        <div class="ticket-id">#QS-83760</div>
+        <div class="ticket-main">
+          <h4>Washing machine repair — Usman Raza</h4>
+          <div class="ticket-meta">
+            <span class="meta-row"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>10 Aug 2026, 1:00 PM</span>
+            <span class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>PECHS, Karachi</span>
+          </div>
+          <p class="ticket-desc">Drum not spinning — replaced belt on site.</p>
+        </div>
+        <div class="ticket-actions">
+          <span class="badge badge-completed"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Completed</span>
+          <span class="meta-row" style="color:var(--amber-dark); font-weight:700;">
+            <svg class="icon icon-fill" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg>
+            You rated 5.0
+          </span>
+        </div>
+      </div>
+
+      <!-- Rejected -->
+      <div class="ticket">
+        <div class="ticket-id">#QS-83610</div>
+        <div class="ticket-main">
+          <h4>Lawn trimming — Sana Tariq</h4>
+          <div class="ticket-meta">
+            <span class="meta-row"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>3 Aug 2026, 3:00 PM</span>
+            <span class="meta-row"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bahadurabad, Karachi</span>
+          </div>
+          <p class="ticket-desc">Provider was unavailable for the requested slot.</p>
+        </div>
+        <div class="ticket-actions">
+          <span class="badge badge-rejected"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>Rejected</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 ServiQo || all rights reserved</span>
+
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
