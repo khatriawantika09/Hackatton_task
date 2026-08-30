@@ -2,7 +2,7 @@
 
 A hackathon MVP to find, book and track local service providers (electricians, plumbers, cleaners, painters, gardeners, appliance repair) — no more WhatsApp back-and-forth.
 ## live
-[https://khatriawantika09.github.io/Hackatton_task/ ]
+[ https://khatriawantika09.github.io/Hackatton_task/ ]
 
 ## Team
 
